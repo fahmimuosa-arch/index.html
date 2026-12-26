@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بصمة العقل النادر | اختبار نمط التفكير (30 سؤالاً)</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --card: #131722;
+    --card-hover: #1a2030;
+    --border: #252c3f;
+    --text: #eef1f7;
+    --muted: #98a2b8;
+    --accent: #d4af37;
+    --accent-soft: rgba(212, 175, 55, 0.14);
+    --danger: #e05d5d;
+    --success: #38b888;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+  body {
+    background: radial-gradient(circle at top, #171d2c 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+    line-height: 1.6;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(212,175,55,0.35);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  h1 { font-size: 1.9rem; margin-bottom: 12px; letter-spacing: -0.3px; }
+  h2 { font-size: 1.35rem; margin-bottom: 18px; line-height: 1.5; }
+  p.lead { color: var(--muted); font-size: 1.03rem; margin-bottom: 22px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #0b0d12;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 26px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    width: 100%;
+  }
+  .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: var(--card-hover); }
+  .btn-row { display: flex; gap: 12px; margin-top: 22px; }
+  .progress-wrap { margin-bottom: 22px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #1e2436;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #b89228, var(--accent));
+    transition: width 0.25s ease;
+  }
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .option-btn {
+    text-align: right;
+    background: #161b29;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 15px 18px;
+    font-size: 0.98rem;
+    cursor: pointer;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    transition: all 0.15s ease;
+    line-height: 1.55;
+  }
+  .option-btn:hover { background: var(--card-hover); border-color: rgba(212,175,55,0.5); }
+  .option-btn.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .opt-key {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #232a3d;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+  .option-btn.selected .opt-key { background: var(--accent); color: #0b0d12; }
+  .hidden { display: none; }
+  .result-hero {
+    text-align: center;
+    padding: 20px 10px 26px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .match-score {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 6px 0;
+  }
+  .persona-title { font-size: 1.65rem; margin-bottom: 8px; }
+  .persona-desc { color: var(--muted); max-width: 560px; margin: 0 auto; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+  .panel {
+    background: #161b29;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .panel h3 { font-size: 1rem; color: var(--accent); margin-bottom: 12px; }
+  .dim-row { margin-bottom: 12px; }
+  .dim-row:last-child { margin-bottom: 0; }
+  .dim-label { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 5px; }
+  .dim-track { height: 7px; background: #232a3d; border-radius: 999px; overflow: hidden; }
+  .dim-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+  .sim-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid #1f2536;
+    font-size: 0.93rem;
+  }
+  .sim-item:last-child { border-bottom: none; }
+  .copy-box {
+    background: #0e1118;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    font-family: monospace;
+    direction: ltr;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #c8d1e6;
+    margin: 12px 0;
+    word-break: break-all;
+  }
+  .radar-wrap { display: flex; justify-content: center; margin: 10px 0 4px; }
+  .paywall-box {
+    background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(19,23,34,0.95));
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+  }
+  .toast {
+    color: var(--success);
+    font-size: 0.86rem;
+    margin-top: 8px;
+    min-height: 20px;
+  }
+  .intro-points {
+    list-style: none;
+    margin: 18px 0 26px;
+    display: grid;
+    gap: 10px;
+    color: #d6dceb;
+    font-size: 0.95rem;
+  }
+  .intro-points li {
+    background: #161b29;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 10px;
+  }
+
+  .form-grid { display: grid; gap: 14px; margin: 18px 0 22px; }
+  .field label { display: block; font-size: 0.9rem; color: #d6dceb; margin-bottom: 6px; font-weight: 600; }
+  .field input {
+    width: 100%;
+    background: #0e1118;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 0.98rem;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .field input:focus { border-color: var(--accent); }
+  .error-msg { color: var(--danger); font-size: 0.86rem; min-height: 20px; margin-bottom: 10px; }
+  .user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #161b29;
+    border: 1px solid var(--border);
+    color: #d6dceb;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+
+
+  .shock-card {
+    text-align: center;
+    padding: 36px 26px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    background: radial-gradient(circle at center, rgba(212,175,55,0.14) 0%, #131722 70%);
+  }
+  .shock-eyebrow {
+    display: inline-block;
+    color: var(--accent);
+    border: 1px solid rgba(212,175,55,0.4);
+    background: rgba(212,175,55,0.1);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    letter-spacing: 0.3px;
+  }
+  .shock-stat {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1.1;
+    margin: 8px 0 14px;
+    text-shadow: 0 0 24px rgba(212,175,55,0.28);
+  }
+  .shock-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+  .shock-body {
+    color: #c8d1e6;
+    font-size: 1.02rem;
+    max-width: 540px;
+    margin: 0 auto 24px;
+    line-height: 1.75;
+  }
+  .shock-hint {
+    background: rgba(11,13,18,0.65);
+    border: 1px dashed rgba(212,175,55,0.35);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+
+
+  .report-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 11, 0.85);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    display: none;
+    overflow-y: auto;
+    padding: 24px 16px 60px;
+  }
+  .report-modal-overlay.open { display: block; }
+  .report-sheet {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #121621;
+    border: 1px solid rgba(212,175,55,0.45);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+  }
+  .report-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .report-toolbar .btn { width: auto; padding: 10px 18px; font-size: 0.92rem; }
+  .rep-section {
+    background: #171c2b;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .rep-section h3 {
+    color: var(--accent);
+    font-size: 1.12rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rep-section p { color: #d8e0ef; font-size: 0.97rem; line-height: 1.8; margin-bottom: 10px; }
+  .rep-section p:last-child { margin-bottom: 0; }
+  .rep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+  .rep-box {
+    background: #111520;
+    border: 1px solid #242b3f;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .rep-box strong { display: block; color: var(--accent); font-size: 0.92rem; margin-bottom: 6px; }
+  .rep-box span { color: #c8d1e6; font-size: 0.9rem; line-height: 1.65; }
+  .rep-quote {
+    border-right: 3px solid var(--accent);
+    padding: 10px 14px;
+    background: rgba(212,175,55,0.07);
+    border-radius: 8px;
+    color: #eef1f7;
+    font-size: 0.95rem;
+    margin-top: 10px;
+  }
+  .rep-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 640px) { .rep-kpis { grid-template-columns: 1fr; } }
+  .rep-kpi {
+    background: #171c2b;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .rep-kpi .lbl { color: var(--muted); font-size: 0.82rem; }
+  .rep-kpi .val { color: var(--accent); font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+  @media print {
+    body > .container { display: none !important; }
+    .report-modal-overlay { position: static; background: #fff; padding: 0; }
+    .report-toolbar { display: none !important; }
+    .report-sheet { background: #fff; color: #111; border: none; box-shadow: none; max-width: 100%; padding: 0; }
+    .rep-section, .rep-box, .rep-kpi { background: #f8f9fb; border-color: #ddd; }
+    .rep-section p, .rep-box span, .rep-quote { color: #111; }
+    .rep-section h3, .rep-box strong, .rep-kpi .val { color: #7a5c00; }
+  }
+
+
+  .iq-hero-box {
+    background: linear-gradient(135deg, rgba(212,175,55,0.16), rgba(15,19,30,0.96));
+    border: 1px solid rgba(212,175,55,0.55);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .iq-score-big {
+    font-size: 3.1rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1.05;
+    margin: 6px 0;
+  }
+  .iq-disclaimer {
+    font-size: 0.82rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 8px auto 0;
+  }
+  .scholar-row { margin-bottom: 12px; }
+  .scholar-row:last-child { margin-bottom: 0; }
+  .scholar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+  }
+  .scholar-track {
+    position: relative;
+    height: 10px;
+    background: #232a3d;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .scholar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8c6d1f, var(--accent));
+    border-radius: 999px;
+  }
+  .scholar-marker {
+    position: absolute;
+    top: -3px;
+    width: 4px;
+    height: 16px;
+    background: #eef1f7;
+    border-radius: 2px;
+    transform: translateX(-50%);
+  }
+
+
+  .teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 16px 0 18px;
+    text-align: right;
+  }
+  @media (max-width: 640px) { .teaser-grid { grid-template-columns: 1fr; } }
+  .teaser-card {
+    position: relative;
+    background: #10141f;
+    border: 1px solid rgba(212,175,55,0.28);
+    border-radius: 14px;
+    padding: 15px;
+    overflow: hidden;
+  }
+  .teaser-card .tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    color: var(--accent);
+    background: rgba(212,175,55,0.12);
+    border: 1px solid rgba(212,175,55,0.3);
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .teaser-card h4 { font-size: 0.98rem; color: var(--text); margin-bottom: 6px; }
+  .teaser-card p.preview-line { font-size: 0.86rem; color: #d8e0ef; margin-bottom: 6px; }
+  .teaser-card .blur-mask {
+    font-size: 0.84rem;
+    color: #98a2b8;
+    filter: blur(3.6px);
+    user-select: none;
+    line-height: 1.6;
+  }
+  .paywall-box-pro {
+    background: linear-gradient(155deg, rgba(212,175,55,0.18), rgba(16,20,31,0.98) 55%);
+    border: 1.5px solid rgba(212,175,55,0.65);
+    border-radius: 20px;
+    padding: 26px 22px;
+    text-align: center;
+    margin-top: 22px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+  }
+  .paywall-price-row {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 10px;
+    margin: 10px 0 12px;
+  }
+  .paywall-price {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .paywall-perks {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 9px;
+    margin: 16px 0 20px;
+    text-align: right;
+  }
+  .paywall-perks li {
+    background: rgba(11,13,18,0.72);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 13px;
+    font-size: 0.89rem;
+    color: #e3e8f4;
+  }
+  .paywall-actions {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 640px) { .paywall-actions { grid-template-columns: 1fr; } }
+  .btn-lg { padding: 17px 24px; font-size: 1.06rem; }
+
+
+  .paypal-config-note {
+    margin-top: 12px;
+    background: rgba(11, 13, 18, 0.72);
+    border: 1px dashed rgba(212, 175, 55, 0.35);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+    color: #c8d1e6;
+    text-align: right;
+  }
+  .unlock-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .unlock-row input {
+    flex: 1;
+    min-width: 200px;
+    background: #0e1118;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .unlock-row input:focus { border-color: var(--accent); }
+  .unlock-row .btn { width: auto; padding: 10px 16px; font-size: 0.9rem; }
+  .paid-badge {
+    display: inline-block;
+    background: rgba(56, 184, 136, 0.16);
+    color: var(--success);
+    border: 1px solid rgba(56, 184, 136, 0.45);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Intro Screen -->
+  <div id="screen-intro" class="card">
+    <span class="badge">تحليل نمط التفكير • 30 موقفاً يومياً</span>
+    <h1>بصمة العقل النادر</h1>
+    <p class="lead">
+      معظم الناس لا يفشلون لأنهم أقل ذكاءً؛ بل لأنهم لا يتحملون رؤية النمط كاملاً.
+      هذا الاختبار لا يسألك عن الوظائف ولا الاجتماعات — بل يضعك في 30 موقفاً حقيقياً مع الأهل، الشريك، والأصدقاء ليكشف كيف يعمل عقلك فعلاً حين تصمت المجاملات.
+    </p>
+    <ul class="intro-points">
+      <li>⏱️ المدة: 4 دقائق تقريباً (30 سؤالاً قصيراً).</li>
+      <li>🎯 بدون إجابات «صحيحة» أو «خاطئة» — اختر ما يدور برأسك فعلاً لا ما تبدو عليه.</li>
+      <li>📊 النتيجة: تحليل فوري للأبعاد الخمسة ومطابقة أقرب نمط تاريخي لعقلك.</li>
+    </ul>
+    <form id="lead-form" class="form-grid" onsubmit="startQuiz(event)" novalidate>
+      <div class="field">
+        <label for="user-name">الاسم</label>
+        <input id="user-name" type="text" placeholder="مثال: جهاد" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="user-email">البريد الإلكتروني</label>
+        <input id="user-email" type="email" placeholder="name@example.com" autocomplete="email" required>
+      </div>
+      <div class="error-msg" id="lead-error"></div>
+      <button class="btn" type="submit">ابدأ الاختبار الآن</button>
+    </form>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="screen-quiz" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="q-counter">السؤال 1 من 30</span>
+        <span id="q-percent">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <h2 id="q-text"></h2>
+    <div class="options" id="q-options"></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()">السابق</button>
+      <button class="btn" id="btn-next" onclick="nextQuestion()">التالي</button>
+    </div>
+  </div>
+
+  <!-- Midpoint Shock Card Screen (After Q15) -->
+  <div id="screen-shock" class="card shock-card hidden">
+    <span class="shock-eyebrow">⚡ قراءة أولية • منتصف الاختبار (15 / 30)</span>
+    <div class="shock-stat" id="shock-pct">7%</div>
+    <h2 class="shock-title" id="shock-title">مؤشرك الأولي ملفت للانتباه…</h2>
+    <p class="shock-body" id="shock-body"></p>
+    <div class="shock-hint" id="shock-hint"></div>
+    <button class="btn" onclick="continueAfterShock()">أكمل آخر 15 سؤالاً لحسم النتيجة</button>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="screen-result" class="card hidden">
+    <div class="paywall-box-pro" style="margin-top:0; margin-bottom:22px;">
+      <span class="badge" style="margin-bottom:8px;">محتوى مقفول • تشريح أعمق من الشاشة المجانية</span>
+      <h3 style="color:var(--accent); font-size:1.45rem; margin-bottom:6px;">
+        التقرير التحليلي الكامل (PDF) — ما الذي لم يُكشف لك بعد؟
+      </h3>
+      <p style="color:#c8d1e6; font-size:0.95rem; max-width:610px; margin:0 auto;">
+        الشاشة المجانية تعرض لك «الواجهة» فقط. التقرير المدفوع يكشف رقم الـ IQ التقديري، قربك من العلماء، وفخ التناقض الذي يكلّفك في علاقاتك وقراراتك.
+      </p>
+
+      <div class="paywall-price-row">
+        <span class="paywall-price">$3.00</span>
+        <span style="color:var(--muted); font-size:0.9rem;">دفعة واحدة • 6 أقسام تشريحية جاهزة للطباعة</span>
+      </div>
+
+      <div class="teaser-grid">
+        <div class="teaser-card">
+          <span class="tag">مقفول #1</span>
+          <h4>مؤشر IQ التقديري + العلماء</h4>
+          <p class="preview-line" id="teaser-iq-line">نطاقك التقديري: جاري الحساب…</p>
+          <div class="blur-mask">مقارنة دقيقة بدافنشي وأينشتاين وتسلا مع نسبة القرب النسبي وموقعك على مقياس النخبة.</div>
+        </div>
+        <div class="teaser-card">
+          <span class="tag">مقفول #2</span>
+          <h4>فخّ التناقض الداخلي</h4>
+          <p class="preview-line" id="teaser-gap-line">فجوة بين أعلى وأقل بُعد لديك…</p>
+          <div class="blur-mask">متى يصمت عقلك وهو على حق، وكيف تتحول أخطر نقطة في أرقامك إلى خسارة صامتة.</div>
+        </div>
+        <div class="teaser-card">
+          <span class="tag">مقفول #3</span>
+          <h4>دليل الصدام + جمل الحسم</h4>
+          <p class="preview-line">الشريك • الأهل • الأصدقاء</p>
+          <div class="blur-mask">سيناريوهات الرد الحاد دون استنزاف طاقتك وخطة تشغيل مركزة لمدة 30 يوماً.</div>
+        </div>
+        <div class="teaser-card">
+          <span class="tag">مقفول #4</span>
+          <h4>الرادار الذهني الذهبي</h4>
+          <p class="preview-line">خريطة أبعاد عقلك الخمسة</p>
+          <div class="blur-mask">رسم بياني كامل يكشف توزيع قوتك ونقاط الضعف الخفية بين التجريد، التحليل، الابتكار، الاستراتيجية، والتنفيذ.</div>
+        </div>
+      </div>
+
+      <ul class="paywall-perks">
+        <li>✓ تشريح «ضريبة التفوق» ونقاط العمى الخفية</li>
+        <li>✓ مقارنة بصرية بمؤشرات العلماء التاريخية</li>
+        <li>✓ دليل الصدام مع الشريك والأهل والأصدقاء</li>
+        <li>✓ جمل حسم جاهزة + تصدير PDF فوري</li>
+      </ul>
+
+      <div id="paywall-status-banner" class="hidden" style="margin-bottom:10px;">
+        <span class="paid-badge">✓ تم تأكيد الدفع — التقرير الكامل مفتوح</span>
+      </div>
+
+      <div class="paywall-actions" id="paywall-locked-actions">
+        <button class="btn btn-lg" onclick="payWithPayPal()">الدفع عبر PayPal الآن ($3.00)</button>
+        <button class="btn btn-secondary btn-lg" onclick="openPreviewReport()">معاينة شكل التقرير (مقفول)</button>
+      </div>
+
+      <div class="paywall-actions hidden" id="paywall-unlocked-actions">
+        <button class="btn btn-lg" onclick="openFullReport(false)">فتح التقرير الكامل (PDF)</button>
+        <button class="btn btn-secondary btn-lg" onclick="openFullReport(true)">طباعة / حفظ PDF مباشرة</button>
+      </div>
+
+      <div class="paypal-config-note">
+        <strong>كيف يتم الفتح بعد الدفع عبر PayPal:</strong>
+        <div style="margin-top:4px; color:var(--muted);">
+          1) اضغط «الدفع عبر PayPal الآن ($3.00)» لإتمام التحويل في نافذة PayPal.
+          2) بعد الدفع، أدخل رمز التفعيل أو كود العملية هنا لفتح التقرير وربطه بإيميلك.
+        </div>
+        <div class="unlock-row">
+          <input id="unlock-code-input" type="text" placeholder="أدخل رمز التفعيل (مثال: RARE3 أو رقم عملية PayPal)">
+          <button class="btn btn-secondary" type="button" onclick="verifyUnlockCode()">تفعيل التقرير</button>
+        </div>
+        <div class="toast" id="unlock-toast" style="text-align:right;"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>سلسلة الإجابات (للنسخ إلى Google Sheets)</h3>
+      <p style="color:var(--muted); font-size:0.86rem;">انسخ هذه السلسلة لإدخالها في ورقة «حاسبة النتائج» ومطابقتها مباشرة:</p>
+      <div class="copy-box" id="answers-string"></div>
+      <button class="btn btn-secondary" onclick="copyAnswers()">نسخ الإجابات الـ 30</button>
+      <div class="toast" id="copy-toast"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="restartQuiz()">إعادة الاختبار</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// الأبعاد: A=التجريد(أ)، N=التحليل(ن)، B=الابتكار(ب)، S=الاستراتيجية(س)، T=التنفيذ(ت)
+const DIM_META = [
+  { key: 'A', name: 'التجريد والنماذج' },
+  { key: 'N', name: 'التحليل والنقد' },
+  { key: 'B', name: 'الابتكار والتخيل' },
+  { key: 'S', name: 'الاستراتيجية والنفوذ' },
+  { key: 'T', name: 'التنفيذ والوضوح' }
+];
+
+const PERSONAS = [
+  {
+    name: 'ألبرت أينشتاين',
+    scores: { A: 95, N: 80, B: 85, S: 40, T: 50 },
+    desc: 'عقل نظري خيالي يبحث عن المبادئ الكبرى ويربط المتباعدات — تشعر أحياناً بعزلة فكرية لأنك ترى النمط قبل أن يلحظه الآخرون.'
+  },
+  {
+    name: 'سقراط',
+    scores: { A: 80, N: 95, B: 60, S: 55, T: 45 },
+    desc: 'عقل نقدي استجوابي يفكك المسلمات للوصول إلى الحقيقة — تفضّل الصمت أو السؤال القاتل على مسايرة الآراء السطحية.'
+  },
+  {
+    name: 'نيكولا تسلا',
+    scores: { A: 85, N: 65, B: 95, S: 35, T: 70 },
+    desc: 'عقل ابتكاري بصري يصمم الحلول ذهنياً قبل تنفيذها — تملّ من القوالب الجاهزة وتبحث دائماً عن مسار لم يطرقه أحد.'
+  },
+  {
+    name: 'نيكولو مكيافيلي',
+    scores: { A: 65, N: 85, B: 45, S: 95, T: 75 },
+    desc: 'عقل استراتيجي واقعي يقرأ موازين القوى والدوافع الخفية — لا تنخدع بالشعارات وتعرف تماماً كيف تحمي موقعك بأقل خسارة.'
+  },
+  {
+    name: 'ليوناردو دافنشي',
+    scores: { A: 80, N: 70, B: 90, S: 50, T: 85 },
+    desc: 'عقل موسوعي متعدد المواهب يجمع الإبداع بالرصد والتنفيذ — لا تكتفي بالفكرة، بل تحوّلها إلى أثر ملموس ومتقن.'
+  }
+];
+
+const QUESTIONS = [
+  {
+    q: "قاعدة مع أصحابك أو أهلك، وواحد منهم بيحكي قصة غلط أو رأي سطحي والكل مصدّقه ومصفّق له — شو بيدور براسك فعلاً؟",
+    opts: [
+      { k: "A", t: "بشفق على البساطة اللي بيفكروا فيها؛ لو شرحتلهم الصح رح أضطر أنزل لمستوى نقاش ما إله قيمة.", w: { A: 3, N: 1 } },
+      { k: "B", t: "برصد التناقض اللي بحكيه وبخليه ينبسط بغلطته؛ مش شغلتي أصحّح للناس عماهم.", w: { N: 3, S: 1 } },
+      { k: "C", t: "برمّي سؤال واحد ذكي وبريء يوقعه بلسانه قدام الكل بدون ما أبان إني عم بهاجمه.", w: { S: 3, N: 1 } },
+      { k: "D", t: "بسكت وبطنّش؛ وقتي وطاقتي أغلى من إني أضيعهم على جدال ما رح يغيّر عقلياتهم.", w: { T: 3, A: 1 } }
+    ]
+  },
+  {
+    q: "شريك حياتك أو حبيبتك زعلت منك لأنك «بارد» أو ما شاركتها تفاصيل مشاعرك — شو قراءتك الصادقة للموقف؟",
+    opts: [
+      { k: "A", t: "مش برود، الفكرة إني بشوف المشهد كله بوضوح لدرجة الدراما العاطفية بتبينلي تافهة.", w: { A: 3, N: 1 } },
+      { k: "B", t: "بحلّل إذا زعلها منطقي فعلاً ولا بس بدها اهتمام زيادة، وبعطيها على قد حجم الموقف مش أكثر.", w: { N: 3, T: 1 } },
+      { k: "C", t: "بفاجئها بتصرف أو كلمة ترضيها فوراً؛ أنا فاهم تماماً شو اللي بيكسر زعلها بدون ما أتنازل عن موقفي.", w: { S: 3, B: 1 } },
+      { k: "D", t: "بحس إنها مش مستوعبة كيف عقلي بيشتغل؛ بفضل أختصر النقاش وأرجّع الجو طبيعي بأقل خسائر.", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "صاحبك المقرّب طلب نصيحتك بمشكلة كبيرة، ولما أعطيته الحل الأصح والأوضح راح عمل عكسه — وبعدين رجعلك متندم. كيف بتتعامل معاه؟",
+    opts: [
+      { k: "A", t: "ما بتفاجأ أبداً؛ كنت عارف إنه ما رح يستوعب الصورة كاملة غير لما ياكل الكف.", w: { A: 3, N: 1 } },
+      { k: "B", t: "بذكّره ببرود وبس بسؤال واحد: «شو قلتلك أول مرة؟» عشان يضل عارف مين اللي كان شايف صح.", w: { N: 3, S: 1 } },
+      { k: "C", t: "بحتويه وبساعده هسا، لأن لحظة الندم هاي بتخلّي كلامي مستقبلاً يصير قانون بالنسبة إله.", w: { S: 3, A: 1 } },
+      { k: "D", t: "بساعده يلمّ الموضوع بسرعة، وبنفس الوقت بسحب حالي من تفاصيل حياته مستقبلاً؛ ما عندي طاقة للي ما بيسمع.", w: { T: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "بجمعة عائلية، واحد من قرايبك بلّش يتفاخر بإنجاز عادي جداً والكل منبهر فيه — شو أول شعور أو تصرف بيطلع منك؟",
+    opts: [
+      { k: "A", t: "ببتسم بصمت؛ لو عرفوا المعيار الحقيقي للإنجاز كان استحو يحكوا بهالموضوع أصلاً.", w: { A: 3, S: 1 } },
+      { k: "B", t: "بلاحظ فوراً المبالغة أو الثغرة بكلامه، وممكن أسأله سؤال تفصيلي واحد يبيّن حجم الموضوع الحقيقي.", w: { N: 3, T: 1 } },
+      { k: "C", t: "بجاريه وبمدحه بكلمتين، لأني عارف إنه بهالطريقة بكسب وده وبتجنّب حسده أو عقليته.", w: { S: 3, A: 1 } },
+      { k: "D", t: "ما بعطي الموضوع حجم ولا بعلق؛ بقارن حالي بحالي فقط مش بالناس اللي حواليّ.", w: { T: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "شخص قريب منك (أخ أو صديق) قال لك بعصبية: «إنت دايماً شايف حالك أفهم من الكل!» — شو ردك الداخلي الحقيقي؟",
+    opts: [
+      { k: "A", t: "«مش شايف حالي أفهم من الكل… أنا فعلاً شايف أشياء إنتو مش قادرين تشوفوها.»", w: { A: 3, N: 1 } },
+      { k: "B", t: "«الغريب إنك قلتها بدل ما تثبتلي إني غلطان في النقطة اللي عم نحكي فيها.»", w: { N: 3, A: 1 } },
+      { k: "C", t: "«يمكن لازم أبدأ أخفّف إظهار ذكائي قدامه عشان ما يحس إنه أقل مني وتخرب العلاقة.»", w: { S: 3, T: 1 } },
+      { k: "D", t: "«إذا وضوحي ونجاحي بحسسك بهالإشي، فهاي مشكلتك إنت مش مشكلتي.»", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "أختك أو أخوك طلب منك قرض مالي بس واضح إنه رح يصرّفه على كماليات — شو ردك؟",
+    opts: [
+      { k: "A", t: "بكشفله إنه مش محتاج المال، هو محتاج يواجه سوء إدارته أولاً.", w: { N: 3, A: 1 } },
+      { k: "B", t: "بعطيه مبلغ أصغر بشروط واضحة عشان يضل محتاجلي وما يعتاد الاستغلال.", w: { S: 3, T: 1 } },
+      { k: "C", t: "بقترح عليه طريقة مختلفة يجيب فيها المبلغ من شغله أو يبيع شي عنده.", w: { B: 3, A: 1 } },
+      { k: "D", t: "برفض بلطف وحسم: «فلوسي لإلتزاماتي الأساسية فقط» وبسكّر الموضوع.", w: { T: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "حبيبتك فتحت موبايلك أو سألتك عن شخص قديم من باب الشك — شو بتحس؟",
+    opts: [
+      { k: "A", t: "استخفاف؛ ما في دليل، والشك العشوائي بيكشف قلة ثقة وضعف منطق.", w: { N: 3, S: 1 } },
+      { k: "B", t: "بشوفها فرصة أفهم عقدها ومخاوفها الخفية اللي بتتحكم بسلوكها.", w: { A: 3, N: 1 } },
+      { k: "C", t: "بقلب الطاولة بهدوء وبخليها هي اللي تبرر ليش عم تتصرف بعدم نضج.", w: { S: 3, A: 1 } },
+      { k: "D", t: "بحط حد واضح فوراً: خصوصيتي خط أحمر، وما رح أبرر إشي ما عملته.", w: { T: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "صديق قديم تغيّر وصار يتجنب قعداتكم بعد ما نجحت أكثر منه — شو بتعمل؟",
+    opts: [
+      { k: "A", t: "بتفهم؛ مش الكل بيتحمل يشوف مراية تذكّره بتقصيره.", w: { A: 3, N: 1 } },
+      { k: "B", t: "بتأكد من المؤشرات بصمت، ولما تثبت الغيرة بسقطه من دائرتي بدون دراما.", w: { N: 3, T: 1 } },
+      { k: "C", t: "ببقيه على مسافة دبلوماسية؛ الأعداء الصامتين أخطر لو قطعتهم فجأة.", w: { S: 3, A: 1 } },
+      { k: "D", t: "بكمل طريقي؛ اللي ما بيفرحلك ما إله مكان بوقتك أصلاً.", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "أمك أو أبوك نصحك نصيحة تقليدية شايفها قديمة وما بتزبط بوقتنا — كيف بترد؟",
+    opts: [
+      { k: "A", t: "بشرحلهم كيف تغيرت اللعبة كلها بس بلغة بسيطة يفهموها.", w: { B: 3, A: 1 } },
+      { k: "B", t: "بفرجيهم بالتجربة والمنطق ليش طريقتهم كانت صح بزمانهم وغلط اليوم.", w: { N: 3, T: 1 } },
+      { k: "C", t: "ببتسم وبقول «إن شاء الله» عشان أشتري راحة بالي وأعمل اللي براسي.", w: { S: 3, N: 1 } },
+      { k: "D", t: "بحترم نيتهم، بس بقراري النهائي بمشي على معطيات الواقع الحالي.", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "في عزومة، الكل عم يشتكي من الغلاء والظروف بنفس الجمل — شو موقفك؟",
+    opts: [
+      { k: "A", t: "بشعر بملل قاتل؛ الناس تحب تشتكي أكثر ما تحب تفهم سبب أزمتها.", w: { A: 3, B: 1 } },
+      { k: "B", t: "برصد كم واحد منهم بصرف على كماليات وهو يشتكي من الأسعار.", w: { N: 3, S: 1 } },
+      { k: "C", t: "بساير الجو بكلمتين عشان ما أبان مستفز أو منفصل عنهم.", w: { S: 3, T: 1 } },
+      { k: "D", t: "بطلع من النقاش؛ الشكوى ما بتدفع فواتير، الحل بالفعل.", w: { T: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "شخص كنت تعتبره «مقرباً» حكى عنك كلمة مزعجة بظهرك ووصلتك — شو أول خطوة؟",
+    opts: [
+      { k: "A", t: "ما بواجهه فوراً؛ بخلي الموضوع عندي كسلاح أو دليل لما يحين الوقت المناسب.", w: { S: 3, N: 1 } },
+      { k: "B", t: "بتأكد من المصدر أولاً: هل الكلام فعلاً انقال ولا في طرف ثالث بدو يفتن؟", w: { N: 3, A: 1 } },
+      { k: "C", t: "بغيّر طريقة تعاملي معاه تماماً بشكل يخليه يحس إنه انكشف بدون كلمة.", w: { B: 3, S: 1 } },
+      { k: "D", t: "بنزّله من قائمة الثقة فوراً وبختصر العلاقة للسلام فقط.", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "شريكك حكالك «أنا محتاج أكون لحالي فترة» — شو بتقرأ وراها؟",
+    opts: [
+      { k: "A", t: "في سبب غير معلن؛ نادراً ما يطلب الناس العزلة بدون قرار تاني بيدور براسهم.", w: { N: 3, A: 1 } },
+      { k: "B", t: "بحترمها وبقعد أراقب المسافة؛ اللي يبعد بارادته أحياناً يكتشف قيمتك لما يغيب.", w: { A: 3, S: 1 } },
+      { k: "C", t: "بعطيه المساحة بس بهدوء بخليه يعرف إني قادر أكمل حياتي بدونه بسهولة.", w: { S: 3, B: 1 } },
+      { k: "D", t: "بسأله بوضوح: كم المدة وشو السبب؟ ما عندي وقت للغموض المفتوح.", w: { T: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "قريبك عم يخطط لقرار جواز أو سفر غلط وأنت شايف النتيجة — شو بتعمل؟",
+    opts: [
+      { k: "A", t: "بحذّره مرة وحدة بوضوح وبتركه؛ البصيرة ما بتنزرع بالقوة.", w: { A: 3, N: 1 } },
+      { k: "B", t: "بعطيه 3 حقائق قاسية إذا ما عرف يجاوب عليها، فهو داخل على خسارة.", w: { N: 3, T: 1 } },
+      { k: "C", t: "بختار كلامي بدقة عشان ما أتحمل مسؤولية فشله أو أخسره إذا مشي القرار.", w: { S: 3, A: 1 } },
+      { k: "D", t: "بقدم نصيحة عملية مختصرة وبقفل الملف؛ قراره ومسؤوليته.", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "لما يمدحك غريب بذكائك قدّام أهلك — شو بتحس؟",
+    opts: [
+      { k: "A", t: "ارتياح بارد؛ أخيراً في حدا من بره شايف اللي اللي حواليّ تعوّدوا يتجاهلوه.", w: { A: 3, S: 1 } },
+      { k: "B", t: "بسأل حالي: شو اللي لفت نظره بالضبط؟ هل مديحه دقيق ولا مجاملة؟", w: { N: 3, T: 1 } },
+      { k: "C", t: "ببتسم وبتواضع ظاهرياً؛ هذا بيضاعف هيبتي أكثر من التباهي.", w: { B: 3, A: 1 } },
+      { k: "D", t: "بشكره ببساطة؛ النتائج هي المقياس، مش رأي غريب عابر.", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "صديق دايماً يتأخر عن المواعيد ويعتذر بعاطفية — كيف بتتعامل معاه؟",
+    opts: [
+      { k: "A", t: "ببطّل أعتمد عليه وبعطيه موعد أبكر بنص ساعة دايماً.", w: { T: 3, S: 1 } },
+      { k: "B", t: "بذكّره بهدوء إن الاعتذار المتكرر يعني إنه مش شايف وقتك ثمين.", w: { N: 3, T: 1 } },
+      { k: "C", t: "بقبله مثل ما هو لو كان مفيد بجانب تاني، وبسحب نفسي من المواعيد المهمة.", w: { S: 3, A: 1 } },
+      { k: "D", t: "ببتكر طريقة طريفة توصل الرسالة بدون ما أعمل أزمة.", w: { B: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "لو اكتشفت إن شريكك بيمثّل الاهتمام عشان يرضيك — شو ردة فعلك؟",
+    opts: [
+      { k: "A", t: "بفقد الاحترام تدريجياً؛ التمثيل أهون من الغباء، بس الاثنين ما بيناسبوني.", w: { N: 3, S: 1 } },
+      { k: "B", t: "بقعد أفهم ليش اضطر يمثّل — هل من خوف ولا من مصلحة؟", w: { A: 3, N: 1 } },
+      { k: "C", t: "بستمر معاه بوعي كامل، بس بعطيه على قد الحقيقي مش التمثيل.", w: { S: 3, B: 1 } },
+      { k: "D", t: "بواجهه فوراً: إما صدق حقيقي أو ننهي العلاقة باحترام.", w: { T: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "أخوك أخذ فكرتك وقدمها كأنها فكرته قدام العيلة — شو بتعمل؟",
+    opts: [
+      { k: "A", t: "بشجعه على جزء ناقص فيها قدامهم، ولما يسألوا عنه يبان إنه مش فاهمها أصلاً.", w: { S: 3, N: 1 } },
+      { k: "B", t: "بضيف تفصيل مهم ما بيعرفه غير صاحب الفكرة الأصلية عشان يتضح المصدر.", w: { N: 3, T: 1 } },
+      { k: "C", t: "بطلّع فكرة أكبر منها بلحظتها؛ النسخة الأصلية دايماً بتغلب التقليد.", w: { B: 3, A: 1 } },
+      { k: "D", t: "بطنّش قدامهم وبحكي معاه لحاله بعدين عشان ما أعمل فضايح.", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "في نقاش عائلي محتدم، الكل يصرخ وأنت هادي جداً — ليش؟",
+    opts: [
+      { k: "A", t: "لأن الصراخ ضجيج عاطفي؛ أنا شايف الحلقة المفرغة اللي بيدوروا فيها.", w: { A: 3, N: 1 } },
+      { k: "B", t: "لأن أهدأ شخص بالغرفة هو اللي بيكسب الجولة لما الكل يفرغ طاقته.", w: { S: 3, T: 1 } },
+      { k: "C", t: "لأني بركز على تفكيك حجة كل واحد فيهم بدقة بدل ما أرفع صوتي.", w: { N: 3, A: 1 } },
+      { k: "D", t: "لأني مستنى اللحظة اللي أسكت فيها الكل بكلمتين ينهوا الموضوع.", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "صديق قال لك «إنت صعب تنفهم وما حدا بيقدر يسايرك» — شو بترد؟",
+    opts: [
+      { k: "A", t: "«المشكلة مش إني صعب… المشكلة إنك تعودت على الناس السهلة.»", w: { A: 3, B: 1 } },
+      { k: "B", t: "«فعلاً؟ حددلي آخر موقف ما فهمتني فيه عشان نشوف مين السبب.»", w: { N: 3, T: 1 } },
+      { k: "C", t: "«هذا اللي بيخليني أختار دائرتي بعناية مش مفتوحة للكل.»", w: { S: 3, A: 1 } },
+      { k: "D", t: "«أنا واضح جداً؛ اللي بدو يسايرني بيمشي معاي واللي لأ براحته.»", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "لما شريكك يطلب منك تغيّر طبعك الأساسي — شو بتشوف؟",
+    opts: [
+      { k: "A", t: "إذا الطبع نفسه هو اللي وصّلني للي أنا فيه اليوم، فطلبه غير منطقي.", w: { N: 3, A: 1 } },
+      { k: "B", t: "بفهم إنه عم يحاول يشكلني على مقاس راحته مش على مقاس حقيقتي.", w: { A: 3, S: 1 } },
+      { k: "C", t: "بغيّر الأسلوب الظاهري لو كان مفيد بس، مع بقاء الجوهر كما هو.", w: { B: 3, T: 1 } },
+      { k: "D", t: "بحكيله بوضوح: هذا أنا، خذني كامل أو اتركني.", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "قريبك يطلب منك واسطة أو توصية وهو مش قد المسؤولية — شو بتعمل؟",
+    opts: [
+      { k: "A", t: "بعتذر بدبلوماسية؛ اسمي وسمعتي أصول ما بقامر فيها عشان مجاملة.", w: { S: 3, N: 1 } },
+      { k: "B", t: "بحكيله بصراحة وين النقص عنده اللي رح يفضحه لو دخل المكان.", w: { N: 3, T: 1 } },
+      { k: "C", t: "بدلّه على مكان أصغر يناسب مستواه الحالي يبلّش فيه.", w: { B: 3, A: 1 } },
+      { k: "D", t: "برفض بشكل مباشر وواضح بدون لف ودوران.", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "في مجموعة أصدقاء، واحد دايماً يغيّر الموضوع أول ما يلمع اسمك — شو بتعمل؟",
+    opts: [
+      { k: "A", t: "ببتسم لأني بعرف إني صرت أشكّل ضغط نفسي عليه بدون ما أحاول.", w: { S: 3, A: 1 } },
+      { k: "B", t: "برجع للموضوع بنفسي بهدوء وأكمله وكأنني ما انتبهت لمقاطعته.", w: { N: 3, T: 1 } },
+      { k: "C", t: "بتحدى قدرته بنكتة ذكية تضحك الكل وتوضح مقصده.", w: { B: 3, S: 1 } },
+      { k: "D", t: "بتجاهله؛ نجاحي ما بيحتاج موافقة أو وقت على طاولته.", w: { T: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "لو عرفت إن أقرب الناس إلك بيخاف من نجاحك — شو يتغير فيك؟",
+    opts: [
+      { k: "A", t: "ما بتفاجأ؛ النجاح بيعري الفروقات بين الناس وبيكشف هشاشتهم.", w: { A: 3, S: 1 } },
+      { k: "B", t: "ببلش أشاركهم أقل؛ الخصوصية بتحمي خططك من العيون الصغيرة.", w: { N: 3, T: 1 } },
+      { k: "C", t: "ببني دائرة جديدة تشبه طموحي بدل ما أرجع لورا.", w: { B: 3, A: 1 } },
+      { k: "D", t: "بشتغل أكثر؛ إذا خوفهم بيزيد لما أنجح، فالمشكلة عندهم مش عندي.", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "شريكك يغار من نجاحك المهني بدل ما يفرح لك — شو قراءتك؟",
+    opts: [
+      { k: "A", t: "علامة خطر؛ شريك ما يحتمل قوتك رح يسحبك لتحت عاجلاً أو آجلاً.", w: { N: 3, S: 1 } },
+      { k: "B", t: "بقيس هل هي غيرة طموح بتدفعه يتحسن، ولا غيرة حقد بتدفعه يهدم.", w: { A: 3, N: 1 } },
+      { k: "C", t: "بشركه بنجاحي بطريقة تحسسه إنه جزء منه لتخفيف توتره.", w: { S: 3, B: 1 } },
+      { k: "D", t: "بواجهه بهدوء وبحسم: أنا بدي شريك سند مش منافس.", w: { T: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "أخوك يطلب منك تحلّ له مشكلة وهو يرفض يسمع التفاصيل — شو بتعمل؟",
+    opts: [
+      { k: "A", t: "برفض التدخل؛ اللي بده نتيجة بدون فهم السبب رح يوقع بنفس الحفرة.", w: { T: 3, S: 1 } },
+      { k: "B", t: "بختصرله المشكلة بسطرين من المنطق الصافي عشان يشوفها غصباً عنه.", w: { N: 3, T: 1 } },
+      { k: "C", t: "بحلّها مرة وحدة بس بطريقة مبتكرة ما تتكرر.", w: { B: 3, A: 1 } },
+      { k: "D", t: "بعمله شرط: تنفذ كلامي حرفياً أو تتحمل النتيجة لحالك.", w: { S: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "لما تتعرض للظلم من شخص قريب وما في دليل مكتوب — كيف ترد؟",
+    opts: [
+      { k: "A", t: "بصبر بهدوء؛ اللي بيظلم بثقة غالباً بيترك وراه غلطة أكبر بكشفه فيها.", w: { S: 3, N: 1 } },
+      { k: "B", t: "ببني مسافة فكرية وعاطفية تخلّيني فوق الموقف تماماً.", w: { A: 3, T: 1 } },
+      { k: "C", t: "بلجأ لحل غير تقليدي يحرج الطرف الظالم ويكشفه بدون صوت عالي.", w: { B: 3, A: 1 } },
+      { k: "D", t: "بقطع التواصل فوراً وبعتبر الدرس مدفوع الثمن.", w: { T: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "صديق يطلب رأيك بلبسه أو شكله وهو واضح إنه غلط — شو بتحكي؟",
+    opts: [
+      { k: "A", t: "بحكي الصدق بلطف: «القطعة هاي مش راكبة، جرب شي أبسط».", w: { N: 3, T: 1 } },
+      { k: "B", t: "بعطيه بديل أذكى يطلع أحلى عليه بلمسة مختلفة.", w: { B: 3, A: 1 } },
+      { k: "C", t: "بختار الجملة اللي تحافظ على ثقته وتخليني صادق بنفس الوقت.", w: { S: 3, N: 1 } },
+      { k: "D", t: "بجاوب مباشرة بدون مجاملة: «ما عجبني، لو مكانك بغيره».", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "لو حسّيت إن العيلة بتستعملك كـ «حلّال مشاكل» وقت الأزمات فقط — شو قرارك؟",
+    opts: [
+      { k: "A", t: "بقلّل تفاعلي الفوري؛ لما يصير حضورك نادراً بيزيد احترامهم إلك.", w: { T: 3, S: 1 } },
+      { k: "B", t: "بتفهم إنها ضريبة القوة، وبستثمرها بفرض قراراتي لما يكون الأمر مهم.", w: { S: 3, A: 1 } },
+      { k: "C", t: "بطالب بوضوح بتبادل الاحترام مش بس وقت ما يوقعوا بمأزق.", w: { N: 3, T: 1 } },
+      { k: "D", t: "بعلمهم كيف يحلوا أمورهم لحالهم عشان أخفف العبء عني.", w: { B: 3, N: 1 } }
+    ]
+  },
+  {
+    q: "شريكك يلومك إنك «تقرأ الناس زيادة عن اللزوم» — شو ردك؟",
+    opts: [
+      { k: "A", t: "«أنا ما بقرأهم زيادة؛ أنا بس ما بسد عيني عن التفاصيل اللي بتتجاهلها.»", w: { A: 3, N: 1 } },
+      { k: "B", t: "«اللي بيتهمني بهيك إشي غالباً عنده شي خايف إني أقرأه.»", w: { N: 3, S: 1 } },
+      { k: "C", t: "«هاي المهارة هي اللي حمتنا أكثر من مرة قبل ما نندم.»", w: { B: 3, T: 1 } },
+      { k: "D", t: "«مادام كلامي بيطلع صح بالنهاية، فالقراءة مش مبالغة.»", w: { T: 3, S: 1 } }
+    ]
+  },
+  {
+    q: "في نهاية أي علاقة فاشلة، شو أول جملة بتكتبها لنفسك؟",
+    opts: [
+      { k: "A", t: "«الإشارات كانت واضحة من أول يوم… غلطتي إني أعطيت فرصة ثانية.»", w: { A: 3, N: 1 } },
+      { k: "B", t: "«فهمت النمط بالكامل؛ التجربة الجاية رح تكون بمعايير أعلى.»", w: { N: 3, T: 1 } },
+      { k: "C", t: "«شو اللي ممكن أعيد تصميمه بحياتي عشان أستفيد من الطاقة اللي تحررت؟»", w: { B: 3, S: 1 } },
+      { k: "D", t: "«ملف وتسكّر؛ الوقت أثمن من إني أراجع الماضي.»", w: { T: 3, S: 1 } }
+    ]
+  }
+];
+
+// Calculate theoretical max per dimension
+const MAX_SCORES = { A: 0, N: 0, B: 0, S: 0, T: 0 };
+QUESTIONS.forEach(q => {
+  DIM_META.forEach(d => {
+    let m = 0;
+    q.opts.forEach(o => { if ((o.w[d.key] || 0) > m) m = o.w[d.key]; });
+    MAX_SCORES[d.key] += m;
+  });
+});
+
+let current = 0;
+let shockShown = false;
+const answers = new Array(QUESTIONS.length).fill(null);
+let userLead = { name: '', email: '' };
+
+// Prefill saved test info if available
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('rare_mind_lead') || 'null');
+    if (saved) {
+      if (saved.name) document.getElementById('user-name').value = saved.name;
+      if (saved.email) document.getElementById('user-email').value = saved.email;
+    }
+  } catch (e) {}
+});
+
+function startQuiz(e) {
+  if (e) e.preventDefault();
+  const nameEl = document.getElementById('user-name');
+  const emailEl = document.getElementById('user-email');
+  const errEl = document.getElementById('lead-error');
+  const name = nameEl.value.trim();
+  const email = emailEl.value.trim();
+
+  if (name.length < 2) {
+    errEl.textContent = 'اكتب اسمك أولاً للمتابعة.';
+    nameEl.focus();
+    return;
+  }
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!emailOk) {
+    errEl.textContent = 'اكتب بريداً إلكترونياً صحيحاً.';
+    emailEl.focus();
+    return;
+  }
+
+  errEl.textContent = '';
+  userLead = { name, email };
+  try { localStorage.setItem('rare_mind_lead', JSON.stringify(userLead)); } catch (e) {}
+
+  document.getElementById('screen-intro').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = QUESTIONS[current];
+  document.getElementById('q-counter').textContent = `السؤال ${current + 1} من ${QUESTIONS.length}`;
+  const pct = Math.round((current / QUESTIONS.length) * 100);
+  document.getElementById('q-percent').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+  document.getElementById('q-text').textContent = item.q;
+
+  const optsDiv = document.getElementById('q-options');
+  optsDiv.innerHTML = '';
+  item.opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (answers[current] === opt.k ? ' selected' : '');
+    btn.innerHTML = `<span class="opt-key">${opt.k}</span><span>${opt.t}</span>`;
+    btn.onclick = () => {
+      answers[current] = opt.k;
+      renderQuestion();
+      setTimeout(() => {
+        if (current === 14 && !shockShown) {
+          showShockCard();
+        } else if (current < QUESTIONS.length - 1) {
+          current++;
+          renderQuestion();
+        }
+      }, 180);
+    };
+    optsDiv.appendChild(btn);
+  });
+
+  document.getElementById('btn-prev').style.visibility = current === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').textContent = current === QUESTIONS.length - 1 ? 'احسب النتيجة' : 'التالي';
+}
+
+function prevQuestion() {
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+function nextQuestion() {
+  if (!answers[current]) {
+    alert('اختر إجابة واحدة للمتابعة.');
+    return;
+  }
+  if (current === 14 && !shockShown) {
+    showShockCard();
+  } else if (current < QUESTIONS.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+
+const SHOCK_PROFILES = {
+  A: {
+    pct: '6%',
+    title: 'عقلك يقفز فوق التفاصيل التي يغرق فيها الآخرون',
+    body: 'إجاباتك في أول 15 موقفاً تكشف ميلاً نادراً لرؤية «النمط الكامل» قبل أن يلاحظه أقرب الناس إليك. لكن هناك ثغرة واضحة بدأت تظهر: صبرك على سطحية المحيطين بك شبه منعدم.',
+    hint: 'الـ 15 سؤالاً القادمة ستحسم: هل هذه البصيرة تحميك فعلاً… أم تعزلك بصمت؟'
+  },
+  N: {
+    pct: '8%',
+    title: 'أنت لا تسمع الكلام — أنت تفكّكه',
+    body: 'النتائج الأولية تضعك ضمن أقلية لا تبتلع التبريرات العاطفية بسهولة. كلما حاول أحدهم تجميل موقفه معك، عقلك يرصد التناقض قبل أن تنتهي الجملة.',
+    hint: 'الـ 15 سؤالاً القادمة ستكشف: أين تتحول هذه الدقة إلى سلاح، وأين تتحول إلى فخ؟'
+  },
+  B: {
+    pct: '5%',
+    title: 'قواعد الآخرين لا تبدو ملزمة لك',
+    body: 'حتى الآن، إجاباتك تبتعد بوضوح عن الحلول التقليدية التي يكررها الجميع مع الأهل أو الشريك. عقلك يميل دائماً لفتح زاوية ثالثة لم يفكر بها أحد في الغرفة.',
+    hint: 'الـ 15 سؤالاً القادمة ستحسم النمط التاريخي الأقرب لعقلك بدقة.'
+  },
+  S: {
+    pct: '7%',
+    title: 'قراءتك لنوايا المقربين أعلى من المعدل بكثير',
+    body: 'تحليل أول 15 موقفاً يشير إلى أنك تدير المسافات والعلاقات بهدوء استراتيجي لا ينتبه له الطرف الآخر. قليلون يملكون هذا البرود حين تشتد الدراما.',
+    hint: 'الـ 15 سؤالاً القادمة ستكشف نقطة العمى الوحيدة التي قد تفوتك.'
+  },
+  T: {
+    pct: '9%',
+    title: 'لا تملك وقتاً للمجاملات الفارغة',
+    body: 'إجاباتك الأولية حاسمة ومباشرة: أنت تقيس الأشخاص والمواقف بالنتيجة النهائية لا بالنيات أو الوعود. وهذا يضعك في صدام صامت مع من اعتادوا اللف والدوران.',
+    hint: 'الـ 15 سؤالاً القادمة ستحسم: من يشبه عقلك بين الشخصيات الخمس؟'
+  }
+};
+
+function showShockCard() {
+  shockShown = true;
+  const raw = { A: 0, N: 0, B: 0, S: 0, T: 0 };
+  for (let i = 0; i <= 14; i++) {
+    const picked = QUESTIONS[i].opts.find(o => o.k === answers[i]);
+    if (picked) {
+      Object.entries(picked.w).forEach(([k, v]) => raw[k] += v);
+    }
+  }
+  const topKey = Object.entries(raw).sort((a, b) => b[1] - a[1])[0][0] || 'N';
+  const prof = SHOCK_PROFILES[topKey];
+
+  document.getElementById('shock-pct').textContent = prof.pct;
+  document.getElementById('shock-title').textContent = prof.title;
+  document.getElementById('shock-body').textContent = prof.body;
+  document.getElementById('shock-hint').textContent = prof.hint;
+
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-shock').classList.remove('hidden');
+}
+
+function continueAfterShock() {
+  document.getElementById('screen-shock').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  current = 15;
+  renderQuestion();
+}
+
+function showResults() {
+  const raw = { A: 0, N: 0, B: 0, S: 0, T: 0 };
+  QUESTIONS.forEach((q, idx) => {
+    const picked = q.opts.find(o => o.k === answers[idx]);
+    if (picked) {
+      Object.entries(picked.w).forEach(([k, v]) => raw[k] += v);
+    }
+  });
+
+  const norm = {};
+  DIM_META.forEach(d => {
+    norm[d.key] = MAX_SCORES[d.key] > 0 ? Math.round((raw[d.key] / MAX_SCORES[d.key]) * 100) : 0;
+  });
+
+  const ranked = PERSONAS.map(p => {
+    const diffs = DIM_META.map(d => Math.abs(norm[d.key] - p.scores[d.key]));
+    const avgDiff = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+    return { ...p, sim: Math.max(0, Math.round((100 - avgDiff) * 10) / 10) };
+  }).sort((a, b) => b.sim - a.sim);
+
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+
+  const elUser = document.getElementById('res-user-info');
+  if (elUser) elUser.textContent = `${userLead.name} • ${userLead.email}`;
+  const elPName = document.getElementById('res-primary-name');
+  if (elPName) elPName.textContent = ranked[0].name;
+  const elPPct = document.getElementById('res-primary-pct');
+  if (elPPct) elPPct.textContent = `${ranked[0].sim}%`;
+  const elPDesc = document.getElementById('res-primary-desc');
+  if (elPDesc) elPDesc.textContent = ranked[0].desc;
+  const elSName = document.getElementById('res-secondary-name');
+  if (elSName) elSName.textContent = `${ranked[1].name} (${ranked[1].sim}%)`;
+
+
+
+  document.getElementById('answers-string').textContent = `${userLead.name} | ${userLead.email} | ${answers.join('')}`;
+  renderRadar(norm);
+}
+
+function renderRadar(norm) {
+  const size = 240, cx = size / 2, cy = size / 2, r = 82;
+  const n = DIM_META.length;
+  const pt = (i, val) => {
+    const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+    const rad = (val / 100) * r;
+    return [cx + rad * Math.cos(angle), cy + rad * Math.sin(angle)];
+  };
+
+  let grid = '';
+  [25, 50, 75, 100].forEach(level => {
+    const pts = DIM_META.map((_, i) => pt(i, level).join(',')).join(' ');
+    grid += `<polygon points="${pts}" fill="none" stroke="#2a3248" stroke-width="1"/>`;
+  });
+
+  let axes = '', labels = '';
+  DIM_META.forEach((d, i) => {
+    const [x, y] = pt(i, 100);
+    axes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2a3248" stroke-width="1"/>`;
+    const [lx, ly] = pt(i, 122);
+    labels += `<text x="${lx}" y="${ly}" fill="#c8d1e6" font-size="11" text-anchor="middle" dominant-baseline="middle">${d.name.split(' ')[0]}</text>`;
+  });
+
+  const dataPts = DIM_META.map((d, i) => pt(i, norm[d.key]).join(',')).join(' ');
+  const svg = `
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+      ${grid}${axes}
+      <polygon points="${dataPts}" fill="rgba(212,175,55,0.28)" stroke="#d4af37" stroke-width="2"/>
+      ${labels}
+    </svg>`;
+  document.getElementById('radar-container').innerHTML = svg;
+}
+
+function copyAnswers() {
+  const txt = document.getElementById('answers-string').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    document.getElementById('copy-toast').textContent = 'تم نسخ سلسلة الإجابات بنجاح.';
+  });
+}
+
+function restartQuiz() {
+  current = 0;
+  shockShown = false;
+  answers.fill(null);
+  document.getElementById('copy-toast').textContent = '';
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-intro').classList.remove('hidden');
+}
+
+const REPORT_TEMPLATES = {
+  'ألبرت أينشتاين': {
+    rarity: 'أعلى 4%',
+    opening: 'تشابهك مع أينشتاين لا يقوم على المعادلات، بل على «القفز البنيوي»: عقلك يلتقط النمط الكلي في العلاقات والمواقف بينما يغرق الآخرون في التفاصيل الصغيرة.',
+    quote: '«المشكلة ليست أن الناس لا يفهمونك؛ بل أنهم يطالبونك بالبطء كي يشعروا بالأمان.»',
+    tax: 'العزلة الفكرية ونفاد الصبر من التكرار. تميل أحياناً إلى اعتبار البرود العاطفي نوعاً من النقاء، فتفوت إشارات بسيطة يحتاجها القريبون منك.',
+    partner: 'يتهمونك بالبرود لأنك تحلّل المشهد من الأعلى. الحل: أعطِ «إشارة طمأنينة» قصيرة قبل أن تدخل في المنطق.',
+    family: 'تبدو كأنك في طبقة أخرى عند النقاشات العائلية. لا تشرح المبدأ كاملاً؛ اكتفِ بجملة واحدة تحسم الاتجاه.',
+    friends: 'تملّ من الأصدقاء الذين يكررون نفس الشكوى. قلل التوقعات ولا تحاول «إيقاظ» من يختار النوم.',
+    playbook: 'خلال 30 يوماً، اربط كل فكرة مجردة بخطوة تنفيذية واحدة خلال 24 ساعة حتى لا تبقى أفكارك حبيسة الرأس.',
+    comeback: '«أنا لا أتجاهلك؛ أنا فقط أرى نهاية هذا النقاش قبل أن يبدأ.»'
+  },
+  'سقراط': {
+    rarity: 'أعلى 6%',
+    opening: 'عقلك يعمل كـ «مشرط تفكيك»: لا يكتفي بالرواية الجاهزة في البيت أو الشلة، بل يبحث فوراً عن التناقض الخفي وراء الثقة الزائفة.',
+    quote: '«الأسئلة الدقيقة أشد إيلاماً من الإهانات المباشرة لأنها لا تترك مكاناً للاختباء.»',
+    tax: 'استنزاف العلاقات بالاختبار المستمر. قد يراك البعض متصيداً للأخطاء حتى في لحظات الود أو المزاح.',
+    partner: 'تجنّب تحويل العتاب العاطفي إلى محاكمة منطقية؛ أحياناً يريد الشريك أن يُسمع لا أن يُفكّك.',
+    family: 'حين تكشف تناقض نصيحة قديمة أمام العائلة، احفظ ماء وجههم حتى لا يتحول دفاعهم إلى عداء.',
+    friends: 'الذين يطلبون رأيك ثم يغضبون من حقيقته لا يريدون مرآة؛ يريدون تصفيقاً.',
+    playbook: 'خلال 30 يوماً، طبّق قاعدة «سؤال واحد فقط» في الخلافات، وتوقف عن إثبات أنك كنت محقاً بعد وقوع الخطأ.',
+    comeback: '«لو كان كلامك متماسكاً فعلاً، لما احتجت أن أرفع صوتي لأختبره.»'
+  },
+  'نيكولا تسلا': {
+    rarity: 'أعلى 5%',
+    opening: 'أنت لا تعيش اللحظة الاجتماعية كغيرك؛ عقلك يبني سيناريوهات بديلة ومخارج غير تقليدية، مما يجعلك تسبق محيطك بخطوة أو ترفض قواعدهم بالكامل.',
+    quote: '«الاستقلالية الذهنية ثمنها عالٍ، لكنها أرخص بكثير من التنازل عن عقلك لإرضاء القطيع.»',
+    tax: 'النفور من الروتين والالتزامات الاجتماعية الثقيلة، وقد تتأخر في إغلاق التفاصيل اليومية المملة.',
+    partner: 'قد تشعر بالاختناق من التوقعات التقليدية للعلاقة. حدّد بوضوح حاجتك لمساحتك الخاصة منذ البداية.',
+    family: 'لا تقاوم التقاليد بالصدام المباشر؛ اصنع مسارك الخاص بصمت حتى يصبح واقعاً لا يُناقش.',
+    friends: 'تنجذب للأشخاص المثيرين ثم تقطع فجأة حين يثبتون محدوديتهم. ضع حدوداً تدريجية بدل القطيعة المفاجئة.',
+    playbook: 'خلال 30 يوماً، التزم بإغلاق ملف واحد عملي أسبوعياً قبل فتح فكرة جديدة.',
+    comeback: '«أنا لا أرفض القواعد لأنني فوضوي؛ بل لأنني صممت نسخة أذكى.»'
+  },
+  'نيكولو مكيافيلي': {
+    rarity: 'أعلى 3%',
+    opening: 'قراءتك للناس تقوم على «المصلحة وميزان القوة» لا على الشعارات. تلتقط النوايا الخفية في العائلة والصداقة والحب أسرع من معظم من حولك.',
+    quote: '«من يقرأ الدوافع بوضوح يبدو قاسياً فقط في نظر من يفضلون الخداع المريح.»',
+    tax: 'فرط الحسابات والشك الوقائي. قد ترفع دروعك أمام أشخاص لا يستحقون كل هذه المراقبة، فتخسر دفئاً نادراً.',
+    partner: 'لا تدِر العلاقة كصفقة تفاوض مستمرة؛ الشفافية المحسوبة تحمي نفوذك أكثر من الغموض الدائم.',
+    family: 'تفوّقك في إدارة الأزمات العائلية قد يجعلك «بنك الطوارئ» للجميع. قسّم الأدوار بوضوح.',
+    friends: 'تعرف جيداً من يغار ومن يجاملك. أبقِ الدائرة الداخلية صغيرة جداً ولا تمنح أوراقك كاملة لأحد.',
+    playbook: 'خلال 30 يوماً، درّب نفسك على الثقة المحدودة في موقف واحد آمن لتقليل إجهاد المراقبة.',
+    comeback: '«أنا لا أُخدع مرتين، ولا أحتاج أن أُعلن أنني فهمت اللعبة.»'
+  },
+  'ليوناردو دافنشي': {
+    rarity: 'أعلى 5%',
+    opening: 'الجمع بين الرصد الحاد والقدرة على الفعل هو أخطر مزيج في نتيجتك: لا تكتفي بتشخيص الموقف، بل تعرف كيف تحوّل قراءتك إلى نتيجة عملية.',
+    quote: '«الملاحظة بلا أثر ترف؛ والأثر بلا بصيرة ضجيج.»',
+    tax: 'تشتت الانتباه بين مسارات متعددة، والضغط الذاتي العالي حين ترى أن مستوى من حولك أقل من معيارك.',
+    partner: 'توازنك العملي ممتاز، لكن احذر أن تتحول إلى «مدير أزمات» للشريك فتغيب الحميمية العفوية.',
+    family: 'الكل يلجأ إليك لحل المشاكل، ومع الوقت قد تشعر أن حضورك يُستهلك لا يُقدّر.',
+    friends: 'تتفوق في قراءة المواقف بسرعة؛ اختر أصدقاء يضيفون عمقاً لا مجرد ضجيج.',
+    playbook: 'خلال 30 يوماً، اختر أولوية واحدة يومياً وأغلقها بالكامل قبل الانتقال لغيرها.',
+    comeback: '«أفضّل أن أُحكم عليّ بما أنجزته لا بما ادعيته.»'
+  }
+};
+
+let lastResultContext = null;
+
+const origShowResults = showResults;
+showResults = function() {
+  origShowResults();
+  const raw = { A: 0, N: 0, B: 0, S: 0, T: 0 };
+  QUESTIONS.forEach((q, idx) => {
+    const picked = q.opts.find(o => o.k === answers[idx]);
+    if (picked) Object.entries(picked.w).forEach(([k, v]) => raw[k] += v);
+  });
+  const norm = {};
+  DIM_META.forEach(d => {
+    norm[d.key] = MAX_SCORES[d.key] > 0 ? Math.round((raw[d.key] / MAX_SCORES[d.key]) * 100) : 0;
+  });
+  const ranked = PERSONAS.map(p => {
+    const diffs = DIM_META.map(d => Math.abs(norm[d.key] - p.scores[d.key]));
+    const avgDiff = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+    return { ...p, sim: Math.max(0, Math.round((100 - avgDiff) * 10) / 10) };
+  }).sort((a, b) => b.sim - a.sim);
+
+  const sortedDims = [...DIM_META].sort((a, b) => norm[b.key] - norm[a.key]);
+  const estIQPreview = computeEstimatedIQ(norm, ranked[0].sim || 78);
+  const tIq = document.getElementById('teaser-iq-line');
+  const tGap = document.getElementById('teaser-gap-line');
+  if (tIq) tIq.textContent = `مؤشر IQ التقديري: ~${estIQPreview} (أقرب لـ ${ranked[0].name})`;
+  if (tGap) tGap.textContent = `فجوة بين «${sortedDims[0].name}» و«${sortedDims[sortedDims.length-1].name}»`;
+  lastResultContext = {
+    primary: ranked[0],
+    topDim: sortedDims[0],
+    lowDim: sortedDims[sortedDims.length - 1],
+    norm
+  };
+  refreshPaywallUI();
+};
+
+
+const HISTORICAL_IQ_BENCHMARKS = [
+  { name: 'ليوناردو دافنشي', iq: 185, note: 'تقدير تاريخي موسوعي' },
+  { name: 'ألبرت أينشتاين', iq: 160, note: 'تقدير تاريخي نظري' },
+  { name: 'نيكولا تسلا', iq: 158, note: 'تقدير تاريخي ابتكاري' },
+  { name: 'نيكولو مكيافيلي', iq: 150, note: 'تقدير استراتيجي' },
+  { name: 'سقراط', iq: 146, note: 'تقدير جدلي نقدي' }
+];
+
+function computeEstimatedIQ(norm, primarySim) {
+  const vals = Object.values(norm);
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const top3 = [...vals].sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0) / 3;
+  // Map to a realistic high-ego range (118 - 168)
+  const rawIQ = 112 + (top3 * 0.34) + (avg * 0.14) + ((primarySim || 70) * 0.08);
+  return Math.max(118, Math.min(168, Math.round(rawIQ)));
+}
+
+function openFullReport(autoPrint = false) {
+  if (!isReportUnlockedForCurrentUser()) {
+    openPreviewReport();
+    return;
+  }
+  if (!lastResultContext) {
+    // Fallback preview if opened directly
+    lastResultContext = {
+      primary: PERSONAS[3],
+      topDim: DIM_META[3],
+      lowDim: DIM_META[2],
+      norm: { A: 72, N: 84, B: 48, S: 91, T: 76 }
+    };
+  }
+  const { primary, topDim, lowDim, norm } = lastResultContext;
+  const tpl = REPORT_TEMPLATES[primary.name] || REPORT_TEMPLATES['نيكولو مكيافيلي'];
+
+  document.getElementById('rep-user').textContent = userLead.name || 'ضيف التجربة';
+  document.getElementById('rep-persona').textContent = primary.name;
+  document.getElementById('rep-rarity').textContent = tpl.rarity;
+  document.getElementById('rep-opening').textContent = tpl.opening;
+  document.getElementById('rep-quote').textContent = tpl.quote;
+  document.getElementById('rep-contradiction').textContent =
+    `أعلى بُعد لديك هو «${topDim.name}» (${norm[topDim.key]}%) بينما أضعف بُعد هو «${lowDim.name}» (${norm[lowDim.key]}%). هذا الفارق يعني أنك تكتشف الخلل مبكراً، لكنك قد تتأخر في إغلاقه أو تتركه يتراكم بصمت حتى ينفجر.`;
+  document.getElementById('rep-tax').textContent = tpl.tax;
+  document.getElementById('rep-partner').textContent = tpl.partner;
+  document.getElementById('rep-family').textContent = tpl.family;
+  document.getElementById('rep-friends').textContent = tpl.friends;
+  document.getElementById('rep-playbook').textContent = tpl.playbook;
+  document.getElementById('rep-comeback').textContent = tpl.comeback;
+
+  const estIQ = computeEstimatedIQ(norm, primary.sim || 78);
+  document.getElementById('rep-iq-score').textContent = estIQ;
+  document.getElementById('rep-iq-tier').textContent =
+    estIQ >= 150 ? 'فئة استثنائية • قرب حاد من قمم التقديرات التاريخية' :
+    estIQ >= 138 ? 'نطاق النخبة التحليلية • تفوق واضح في قراءة الأنماط' :
+    'نطاق متقدم • حدة عملية أعلى من المتوسط';
+
+  const maxBench = 195;
+  const userPct = Math.min(100, Math.round((estIQ / maxBench) * 100));
+  document.getElementById('rep-scholars-list').innerHTML = HISTORICAL_IQ_BENCHMARKS.map(b => {
+    const bPct = Math.min(100, Math.round((b.iq / maxBench) * 100));
+    const diff = Math.abs(b.iq - estIQ);
+    const proximity = Math.max(45, Math.min(99, Math.round(100 - diff * 0.9)));
+    return `
+      <div class="scholar-row">
+        <div class="scholar-meta">
+          <span><strong>${b.name}</strong> <span style="color:var(--muted); font-size:0.82rem;">(~${b.iq} IQ • ${b.note})</span></span>
+          <strong style="color:var(--accent);">قرب نسبي: ${proximity}%</strong>
+        </div>
+        <div class="scholar-track">
+          <div class="scholar-fill" style="width:${bPct}%"></div>
+          <div class="scholar-marker" style="left:${userPct}%" title="مؤشرك: ${estIQ}"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  renderRadar(norm);
+  const modal = document.getElementById('report-modal');
+  modal.classList.add('open');
+  if (autoPrint) setTimeout(() => window.print(), 250);
+}
+
+function closeFullReport() {
+  document.getElementById('report-modal').classList.remove('open');
+}
+
+
+// إعداد رابط PayPal الخاص بك (استبدل YOUR_PAYPAL_HOSTED_BUTTON_ID أو رابط PayPal.Me)
+const PAYPAL_CONFIG = {
+  // مثال PayPal Checkout Link / Hosted Button أو PayPal.Me:
+  // ضع رابطك النهائي هنا مثل: 'https://www.paypal.com/ncp/payment/XXXX' أو 'https://paypal.me/YourName/3'
+  checkoutUrl: 'https://paypal.me/JHadrab/3',
+  // رمز تفعيل تجريبي/يدوي يمكن إرساله للمشتري بعد التحقق (أو قبول أي كود عملية بطول 6+ أحرف للتحقق اليدوي)
+  masterCode: 'RARE3',
+  storageKey: 'rare_mind_paypal_unlock_v1'
+};
+
+function getUnlockState() {
+  try {
+    const raw = localStorage.getItem(PAYPAL_CONFIG.storageKey);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function isReportUnlockedForCurrentUser() {
+  const state = getUnlockState();
+  if (!state || !state.unlocked) return false;
+  if (!userLead || !userLead.email) return true;
+  return !state.email || state.email.toLowerCase() === userLead.email.toLowerCase();
+}
+
+function refreshPaywallUI() {
+  const unlocked = isReportUnlockedForCurrentUser();
+  const lockedEl = document.getElementById('paywall-locked-actions');
+  const unlockedEl = document.getElementById('paywall-unlocked-actions');
+  const bannerEl = document.getElementById('paywall-status-banner');
+  const repBadge = document.getElementById('rep-status-badge');
+
+  if (lockedEl) lockedEl.classList.toggle('hidden', unlocked);
+  if (unlockedEl) unlockedEl.classList.toggle('hidden', !unlocked);
+  if (bannerEl) bannerEl.classList.toggle('hidden', !unlocked);
+  if (repBadge) {
+    repBadge.textContent = unlocked
+      ? 'التقرير التحليلي الكامل • مفعّل ومرتبط بحسابك'
+      : 'نسخة معاينة مقفولة • يتطلب إتمام الدفع ($3.00)';
+  }
+}
+
+function payWithPayPal() {
+  const toast = document.getElementById('unlock-toast');
+  const customNote = userLead && userLead.email ? ` (المشتري: ${userLead.email})` : '';
+  const url = new URL(PAYPAL_CONFIG.checkoutUrl);
+  if (userLead && userLead.email) {
+    url.searchParams.set('custom', userLead.email);
+  }
+  window.open(url.toString(), '_blank', 'noopener,noreferrer');
+  if (toast) {
+    toast.style.color = 'var(--accent)';
+    toast.textContent = 'تم فتح صفحة PayPal في تبويب جديد. بعد إتمام الدفع، أدخل رمز التفعيل أو رقم العملية لتأكيد الفتح' + customNote + '.';
+  }
+}
+
+function verifyUnlockCode() {
+  const input = document.getElementById('unlock-code-input');
+  const toast = document.getElementById('unlock-toast');
+  if (!input || !toast) return;
+
+  const code = input.value.trim();
+  const isMaster = code.toUpperCase() === PAYPAL_CONFIG.masterCode;
+  const looksLikeTxId = /^[A-Z0-9]{6,24}$/i.test(code);
+
+  if (!isMaster && !looksLikeTxId) {
+    toast.style.color = 'var(--danger)';
+    toast.textContent = 'أدخل رمز تفعيل صحيح أو رقم عملية PayPal (6 أحرف/أرقام على الأقل).';
+    return;
+  }
+
+  try {
+    localStorage.setItem(PAYPAL_CONFIG.storageKey, JSON.stringify({
+      unlocked: true,
+      code,
+      email: (userLead && userLead.email) || '',
+      unlockedAt: new Date().toISOString()
+    }));
+  } catch (e) {}
+
+  toast.style.color = 'var(--success)';
+  toast.textContent = 'تم تفعيل التقرير الكامل بنجاح.';
+  refreshPaywallUI();
+}
+
+function openPreviewReport() {
+  const toast = document.getElementById('unlock-toast');
+  if (toast) {
+    toast.style.color = 'var(--accent)';
+    toast.textContent = 'التقرير مقفول حالياً. أتمم الدفع عبر PayPal ($3.00) أو أدخل رمز التفعيل لفتح النسخة الكاملة.';
+  }
+}
+
+// Check URL query (?paid=1&tx=...) on load
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('paid') === '1') {
+      const tx = (params.get('tx') || 'PAYPAL_RETURN').trim();
+      localStorage.setItem(PAYPAL_CONFIG.storageKey, JSON.stringify({
+        unlocked: true,
+        code: tx,
+        email: (userLead && userLead.email) || '',
+        unlockedAt: new Date().toISOString()
+      }));
+    }
+  } catch (e) {}
+  refreshPaywallUI();
+});
+
+</script>
+
+<!-- Full Report Modal -->
+<div id="report-modal" class="report-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rep-title">
+  <div class="report-sheet">
+    <div class="report-toolbar">
+      <div>
+        <span id="rep-status-badge" class="badge" style="margin-bottom:4px;">نسخة معاينة مقفولة • يتطلب إتمام الدفع ($3.00)</span>
+        <h2 id="rep-title" style="margin:0; font-size:1.4rem;">تشريح بصمة العقل النادر</h2>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="window.print()">حفظ PDF / طباعة</button>
+        <button class="btn btn-secondary" onclick="closeFullReport()">إغلاق</button>
+      </div>
+    </div>
+
+    <div class="rep-kpis">
+      <div class="rep-kpi">
+        <div class="lbl">المُختبَر</div>
+        <div class="val" id="rep-user">—</div>
+      </div>
+      <div class="rep-kpi">
+        <div class="lbl">النمط الأساسي</div>
+        <div class="val" id="rep-persona">—</div>
+      </div>
+      <div class="rep-kpi">
+        <div class="lbl">مؤشر الندرة</div>
+        <div class="val" id="rep-rarity">—</div>
+      </div>
+    </div>
+
+    <div class="iq-hero-box">
+      <div style="font-size:0.86rem; color:var(--accent); font-weight:700;">مؤشر IQ التقديري (محاكاة تحليلية)</div>
+      <div class="iq-score-big" id="rep-iq-score">142</div>
+      <div id="rep-iq-tier" style="font-size:1rem; font-weight:700; color:#eef1f7;">نطاق النخبة التحليلية</div>
+      <p class="iq-disclaimer">
+        ملاحظة شفافية: هذا الرقم محاكاة تحليلية مبنية على حدة إجاباتك وأبعادك الخمسة لإبراز موقعك النسبي.
+      </p>
+    </div>
+
+    <div class="rep-section">
+      <h3>مقارنة مؤشرك بالعلماء والشخصيات التاريخية (تقديرات تاريخية)</h3>
+      <div id="rep-scholars-list"></div>
+    </div>
+
+    <div class="rep-section" style="text-align:center;">
+      <h3 style="justify-content:center;">الرادار الذهني الذهبي (الأبعاد الخمسة)</h3>
+      <div class="radar-wrap" id="radar-container"></div>
+    </div>
+
+    <div class="rep-section">
+      <h3>1. التشريح الافتتاحي</h3>
+      <p id="rep-opening"></p>
+      <div class="rep-quote" id="rep-quote"></div>
+    </div>
+
+    <div class="rep-section">
+      <h3>2. فخّ التناقض (أخطر نقطة في أرقامك)</h3>
+      <p id="rep-contradiction"></p>
+    </div>
+
+    <div class="rep-section">
+      <h3>3. ضريبة التفوق ونقاط العمى</h3>
+      <p id="rep-tax"></p>
+    </div>
+
+    <div class="rep-section">
+      <h3>4. دليل الصدام مع المحيط</h3>
+      <div class="rep-grid">
+        <div class="rep-box">
+          <strong>مع الشريك / الحبيبة</strong>
+          <span id="rep-partner"></span>
+        </div>
+        <div class="rep-box">
+          <strong>مع الأهل والأخوة</strong>
+          <span id="rep-family"></span>
+        </div>
+        <div class="rep-box">
+          <strong>مع الأصدقاء</strong>
+          <span id="rep-friends"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rep-section">
+      <h3>5. خطة التشغيل (30 يوماً) وجمل الحسم</h3>
+      <p id="rep-playbook"></p>
+      <div class="rep-quote" id="rep-comeback"></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
